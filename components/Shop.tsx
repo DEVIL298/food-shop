@@ -8,6 +8,9 @@ import CartDrawer from "./CartDrawer";
 import FloatingButtons from "./FloatingButtons";
 import ShopBanner from "./ShopBanner";
 import FeeNote from "./FeeNote";
+import OfferBanner from "./OfferBanner";
+import FestivalTheme, { Sparkles } from "./FestivalTheme";
+import GiftProgress from "./GiftProgress";
 import { useFees } from "./useFees";
 import { SHOP_NAME, TAGLINE, HERO_KICKER, STORY_TEXT } from "../lib/config";
 
@@ -45,6 +48,7 @@ const BADGE_STYLE: Record<string, string> = {
   New: "bg-leaf text-white",
   "Must try": "bg-ink text-turmeric",
   "Festival special": "bg-gradient-to-r from-saffron to-maroon text-white",
+  Combo: "bg-turmeric text-ink",
 };
 
 // Short description with a "Read more" button
@@ -159,7 +163,7 @@ export default function Shop({
   const lines = Object.entries(cart).flatMap(([key, qty]) => {
     const [id, size] = key.split("|");
     const item = items.find((i) => i.id === id);
-    if (!item) return [];
+    if (!item || !item.in_stock || priceOf(item, size) <= 0) return [];
     return [{ key, item, size, qty, price: priceOf(item, size) }];
   });
   const total = lines.reduce((sum, l) => sum + l.price * l.qty, 0);
@@ -184,7 +188,9 @@ export default function Shop({
   ];
 
   return (
-    <div id="top">
+      <div id="top">
+      <FestivalTheme />
+      <OfferBanner />
       <StoreHeader
         count={cartCount}
         total={total}
@@ -193,8 +199,9 @@ export default function Shop({
       />
 
       {/* Banner */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-saffron via-orange-500 to-maroon pb-14 pt-28 text-center text-white">
+      <section className="relative overflow-hidden bg-gradient-to-br from-saffron via-flame to-maroon pb-14 pt-28 text-center text-white">
         <div className="bandhani pointer-events-none absolute inset-0" />
+        <Sparkles />
         <div className="pointer-events-none absolute left-1/2 top-24 h-80 w-80 -translate-x-1/2 rounded-full bg-turmeric/40 blur-3xl" />
         <div className="relative mx-auto max-w-3xl px-6">
           <h1 className="sr-only">{SHOP_NAME}</h1>
@@ -427,7 +434,7 @@ export default function Shop({
           <p className="text-sm text-ink/60">Your cart is empty. Pick a size and tap “Add to cart”.</p>
         )}
 
-        {lines.length > 0 && <DeliveryProgress subtotal={total} />}
+        {lines.length > 0 && <GiftProgress subtotal={total} />}
 
         <div className="space-y-2">
           {lines.map((l) => (

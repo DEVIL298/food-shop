@@ -5,6 +5,8 @@ import Link from "next/link";
 import { supabase } from "../../lib/supabase";
 import ShopSwitch from "../../components/ShopSwitch";
 import FeeSettings from "../../components/FeeSettings";
+import WhatsAppCustomer from "../../components/WhatsAppCustomer";
+import OfferSettings from "../../components/OfferSettings";
 
 type Line = { name: string; size: string; qty: number; price: number };
 type Order = {
@@ -18,6 +20,7 @@ type Order = {
   dest_lng: number | null;
   distance_km: number | null;
   distance_fee: number | null;
+  gift: string | null;
   id: string;
   customer_name: string;
   phone: string;
@@ -208,7 +211,8 @@ export default function Admin() {
       </div>
 
       <ShopSwitch />
-            <FeeSettings />
+      <FeeSettings />
+      <OfferSettings />
       <div className="mb-5 flex gap-2">
         {(
           [
@@ -327,6 +331,16 @@ export default function Admin() {
               <span className="text-maroon">₹{o.total}</span>
             </p>
             <p className="mt-1 text-sm">{payText(o)}</p>
+              {o.gift && (
+              <p className="mt-1 text-sm font-semibold text-maroon">🎁 Free gift to pack: {o.gift}</p>
+            )}
+            <WhatsAppCustomer
+              name={o.customer_name}
+              phone={o.phone}
+              orderId={o.id}
+              status={o.status}
+              total={o.total}
+            />
             {o.payment_method === "upi" && o.payment_status !== "paid" && (
               <button
                 onClick={() => markPaid(o.id)}

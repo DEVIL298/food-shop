@@ -68,6 +68,7 @@ export async function POST(req: Request) {
     order.dest_lat != null
       ? `Directions: https://www.google.com/maps/dir/?api=1&destination=${order.dest_lat},${order.dest_lng}`
       : "",
+          order.gift ? `FREE GIFT to pack: ${order.gift}` : "",
     `Total: Rs ${order.total}`,
     `Payment: ${pay}`,
     "",

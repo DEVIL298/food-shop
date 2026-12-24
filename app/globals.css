@@ -1,7 +1,8 @@
 @import "tailwindcss";
 @source "../components";
 
-@theme inline {
+/* Colours (they can be switched for festival mode) */
+@theme {
   --color-cream: #fffaf1;
   --color-sand: #ffefd2;
   --color-ink: #2b1405;
@@ -9,10 +10,25 @@
   --color-saffron: #ff9f1c;
   --color-saffron-dark: #e8590c;
   --color-turmeric: #ffc857;
+  --color-flame: #f97316;
   --color-maroon: #e4570a; /* the main ember orange (old name kept so older files keep working) */
   --color-leaf: #2f7d32;
+}
+
+@theme inline {
   --font-sans: var(--font-poppins);
   --font-display: var(--font-rozha);
+}
+
+/* Festival mode: richer gold and deeper orange */
+:root[data-festival="on"] {
+  --color-cream: #fff3d1;
+  --color-sand: #ffe3a3;
+  --color-saffron: #ffb703;
+  --color-saffron-dark: #d9480f;
+  --color-turmeric: #ffd166;
+  --color-flame: #ea580c;
+  --color-maroon: #c2410c;
 }
 
 html {
@@ -96,6 +112,23 @@ body {
   animation: glow 2.2s ease-out infinite;
 }
 
+@keyframes fall {
+  0% {
+    transform: translateY(-40px) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(560px) rotate(360deg);
+    opacity: 0.9;
+  }
+}
+.fall {
+  animation: fall linear infinite;
+}
+
 /* Bandhani (tie-dye dot) patterns */
 .bandhani {
   background-image: radial-gradient(rgba(255, 255, 255, 0.22) 2px, transparent 2.6px);
@@ -124,6 +157,7 @@ body {
   .marquee,
   .float,
   .glow,
+  .fall,
   .fade-up {
     animation: none;
   }

@@ -3,13 +3,14 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { supabase } from "../../lib/supabase";
+import ReorderButton from "../../components/ReorderButton";
 
 type OrderRow = {
   id: string;
   status: string;
   total: number;
   created_at: string;
-  items: { name: string; size: string; qty: number }[];
+  items: { id?: string; name: string; size: string; qty: number }[];
 };
 
 type Mode = "login" | "signup" | "forgot";
@@ -393,6 +394,7 @@ export default function Account() {
                 </p>
                 <div className="mt-3 flex items-center justify-between">
                   <p className="font-bold text-maroon">₹{o.total}</p>
+                  <ReorderButton items={o.items} />
                   <Link
                     href={`/track/${o.id}`}
                     className="rounded-full bg-saffron px-4 py-1 text-sm font-semibold text-ink"

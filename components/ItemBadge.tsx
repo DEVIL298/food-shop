@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { supabase } from "../lib/supabase";
 
-const OPTIONS = ["", "Bestseller", "New", "Must try", "Festival special"];
+const OPTIONS = ["", "Bestseller", "New", "Must try", "Festival special", "Combo"];
 
 export default function ItemBadge({
   id,
